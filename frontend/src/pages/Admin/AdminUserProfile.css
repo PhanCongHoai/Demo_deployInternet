@@ -1,0 +1,85 @@
+.admin-user-detail-page {
+  min-height: 100vh;
+  background: #121212;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-user-card {
+  width: 360px;
+  background: #1b1b1b;
+  border-radius: 16px;
+  padding: 28px 24px;
+  text-align: center;
+  color: #fff;
+}
+
+/* AVATAR */
+.admin-avatar {
+  width: 90px;
+  height: 90px;
+  background: #c25a00;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  font-weight: bold;
+}
+
+/* NAME */
+.admin-username {
+  margin: 10px 0 18px;
+  font-size: 26px;
+}
+
+/* INFO */
+.admin-info {
+  text-align: left;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.admin-info p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0;
+}
+
+.admin-info .label {
+  color: #bdbdbd;
+}
+
+.verified {
+  background: #1e7f43;
+  color: #fff;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+/* BUTTON */
+.admin-edit-btn {
+  width: 100%;
+  background: #c25a00;
+  color: #fff;
+  border: none;
+  padding: 12px 0;
+  border-radius: 24px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.admin-edit-btn:hover {
+  opacity: 0.9;
+}
+
+/* LOADING */
+.admin-user-loading {
+  color: #fff;
+  text-align: center;
+  padding: 40px;
+}

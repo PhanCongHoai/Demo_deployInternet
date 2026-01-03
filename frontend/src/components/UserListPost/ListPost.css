@@ -1,0 +1,258 @@
+/* ================= SALE SLIDER CONTAINER ================= */
+.sale-slider {
+  max-width: 1200px; /* canh giữa theo layout */
+  margin: 24px auto 0;
+  background: #fff;
+  border-radius: 24px;
+  padding: 20px 20px 18px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* ================= HEADER ================= */
+.sale-slider__head h3 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 800;
+  color: #111827;
+}
+
+/* ================= CATEGORY FILTER ================= */
+.sale-filter {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.sale-filter__btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.sale-filter__btn:hover {
+  border-color: #fb7185;
+  color: #e11d48;
+  background: #fff1f2;
+}
+
+.sale-filter__btn.active {
+  background: linear-gradient(135deg, #fb7185, #e11d48);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(225, 29, 72, 0.35);
+}
+
+.sale-filter__btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.35);
+}
+
+/* ================= GRID ================= */
+.sale-slider__row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5 item / hàng */
+  gap: 14px;
+  justify-content: center;
+}
+
+/* ================= EMPTY STATE ================= */
+.sale-empty {
+  grid-column: 1 / -1; /* chiếm toàn bộ hàng */
+  padding: 40px 20px;
+  text-align: center;
+  color: #6b7280;
+  font-size: 15px;
+  font-weight: 600;
+  background: #f9fafb;
+  border-radius: 16px;
+  border: 1px dashed #e5e7eb;
+}
+
+/* ================= CARD ================= */
+.sale-card {
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid #eee;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+}
+
+.sale-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.12);
+}
+
+/* ================= IMAGE ================= */
+.sale-card__img {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #f3f4f6;
+}
+
+.sale-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ================= LIKE ================= */
+.sale-like {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.95);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* ================= BADGES ================= */
+.sale-badge {
+  position: absolute;
+  bottom: 8px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(17, 24, 39, 0.85);
+}
+
+.sale-time {
+  left: 8px;
+}
+
+.sale-photos {
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ================= BODY ================= */
+.sale-card__body {
+  padding: 10px 12px 12px;
+}
+
+.sale-title {
+  font-size: 14.5px;
+  font-weight: 650;
+  line-height: 1.35;
+  margin: 0 0 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sale-meta {
+  font-size: 12.5px;
+  color: #6b7280;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.sale-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 6px;
+}
+
+.price-main {
+  font-size: 17px;
+  font-weight: 800;
+  color: #e11d48;
+}
+
+.price-sub {
+  font-size: 12.5px;
+  color: #6b7280;
+}
+
+.sale-loc {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  color: #6b7280;
+}
+
+/* ================= FOOTER ================= */
+.sale-slider__footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.sale-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sale-more:hover {
+  background: #fff7ec;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1200px) {
+  .sale-slider__row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 980px) {
+  .sale-slider__row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .sale-slider__row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* FILTER SCROLL */
+  .sale-filter {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 6px;
+  }
+
+  .sale-filter::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .sale-filter::-webkit-scrollbar-thumb {
+    background: #e5e7eb;
+    border-radius: 999px;
+  }
+}
+
+@media (max-width: 420px) {
+  .sale-slider__row {
+    grid-template-columns: 1fr;
+  }
+}

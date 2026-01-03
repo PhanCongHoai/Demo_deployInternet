@@ -1,0 +1,302 @@
+/* ========== TOKENS ========== */
+:root {
+  --orange-1: #ff7a00;
+  --orange-2: #ffa43a;
+  --orange-3: #ffbb66;
+  --ink: #111827;
+  --muted: #667085;
+  --bg: #fff7ec;
+  --white: #fff;
+  --border: #ececec;
+  --radius: 18px;
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+  --container: min(1200px, 92vw);
+}
+
+/* ========== RESET & LAYOUT ========== */
+.nhatot * {
+  box-sizing: border-box;
+}
+
+.nhatot img {
+  display: block;
+  max-width: 100%;
+}
+
+.nhatot button {
+  font: inherit;
+}
+
+.nhatot {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+
+.nhatot .mk-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.nhatot .mk-container {
+  width: var(--container);
+  margin: 0 auto;
+  overflow: visible;
+}
+
+/* ========== FIXED BG ========== */
+.nhatot .mk-fixed-bg {
+  position: fixed;
+  inset: 0;
+  background-position: center top;
+  background-size: cover;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ========== HERO ========== */
+.nhatot .mk-hero {
+  position: relative;
+  z-index: 10;
+  overflow: visible;
+}
+
+.nhatot .mk-hero-title {
+  text-align: center;
+  color: #fff;
+  font-size: 40px;
+  line-height: 1.15;
+  font-weight: 900;
+  margin: 6px 0;
+}
+
+.nhatot .mk-bg-decor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.nhatot .mk-hero > *:not(.mk-bg-decor) {
+  position: relative;
+  z-index: 2;
+}
+
+/* ========== SEARCH BAR ========== */
+.nhatot .mk-search-wrap {
+  margin: 10px 0 8px;
+  display: flex;
+  justify-content: center;
+  overflow: visible;
+}
+
+.nhatot .mk-search-grid {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: var(--container);
+
+  background: #fff;
+  border-radius: 14px;
+  padding: 8px;
+  border: 1px solid #e7e7e7;
+  box-shadow: var(--shadow);
+
+  position: relative;
+  z-index: 50;
+  overflow: visible;
+}
+
+.nhatot .mk-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  height: 60px;
+  padding: 0 10px;
+}
+
+/* ===== INPUT (ĐÃ FIX VỆT TRẮNG + CHỮ ĐEN) ===== */
+.nhatot .mk-input input {
+  border: 0;
+  outline: 0;
+  width: 100%;
+  height: 60px;
+  line-height: 60px;
+  padding: 0;
+
+  background: transparent !important;
+  box-shadow: none !important;
+
+  color: #000; /* ✅ CHỮ NHẬP MÀU ĐEN */
+  caret-color: #000; /* ✅ CON TRỎ MÀU ĐEN */
+  font-size: 16px;
+}
+
+/* Placeholder */
+.nhatot .mk-input input::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+
+/* Chrome autofill */
+.nhatot .mk-input input:-webkit-autofill,
+.nhatot .mk-input input:-webkit-autofill:hover,
+.nhatot .mk-input input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+  -webkit-text-fill-color: #000 !important;
+  caret-color: #000;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+.nhatot .mk-btn-search {
+  background: #ff6a00;
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 900;
+  padding: 0 22px;
+  height: 60px;
+  cursor: pointer;
+}
+
+/* ========== SELECT WRAPPER ========== */
+.nhatot .mk-select-wrap {
+  position: relative;
+  z-index: 60;
+  overflow: visible;
+}
+
+/* ========== DROPDOWN PANEL (LocationSelect / TypeSelect) ========== */
+.nhatot .mk-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+
+  min-width: 240px;
+  max-height: 320px;
+
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+
+  overflow-y: auto;
+  z-index: 70;
+}
+
+/* ========== CATEGORIES ========== */
+.nhatot .mk-cats {
+  padding: 10px 0 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.nhatot .mk-cats .mk-container {
+  background: #111;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.nhatot .mk-cats-card {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 14px 20px;
+}
+
+.nhatot .mk-cat {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px;
+  text-decoration: none;
+}
+
+.nhatot .mk-cat:not(:first-child) {
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.nhatot .mk-cat a,
+.nhatot .mk-cat span {
+  color: #fff;
+  font-weight: 800;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+/* ========== CATEGORY DROPDOWN ========== */
+.nhatot .mk-cat.has-dropdown {
+  position: relative;
+  z-index: 20;
+}
+
+.nhatot .mk-cat-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 92px;
+  margin-top: 10px;
+  min-width: 260px;
+
+  background: #fff;
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+
+  z-index: 80;
+}
+
+.nhatot .mk-cat-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nhatot .mk-cat-item:hover {
+  background: #fff7ec;
+  color: var(--orange-1);
+}
+
+/* ========== LIST POST / OTHER SECTIONS ========== */
+.nhatot .sale-post-slider,
+.nhatot .list-post,
+.nhatot .listing-section,
+.nhatot .mk-app-hero,
+.nhatot footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ========== APP PROMO ========== */
+.nhatot .mk-app-hero {
+  background: var(--orange-1);
+  color: #fff;
+}
+
+.nhatot .mk-app-hero__grid {
+  display: flex;
+  align-items: center;
+  padding: 28px 20px;
+}
+
+.nhatot .mk-app-hero__text h2 {
+  font-size: 36px;
+  font-weight: 900;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 980px) {
+  .nhatot .mk-cats-card {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .nhatot .mk-cats-card {
+    grid-template-columns: 1fr;
+  }
+}

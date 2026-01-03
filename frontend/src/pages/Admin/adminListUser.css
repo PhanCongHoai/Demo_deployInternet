@@ -1,0 +1,194 @@
+/* =========================
+   ADMIN USER LIST PAGE
+========================= */
+
+.admin-users-page {
+  padding: 24px;
+  background: #f4f6f9;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+.admin-users-page h2 {
+  margin-bottom: 16px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #2f3640;
+}
+
+/* =========================
+   SEARCH BAR
+========================= */
+
+.admin-users-search {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.admin-users-search input {
+  width: 280px;
+  padding: 9px 12px;
+  border: 1px solid #dcdde1;
+  border-radius: 4px;
+  font-size: 14px;
+  outline: none;
+}
+
+.admin-users-search input:focus {
+  border-color: #40739e;
+}
+
+.admin-users-search button {
+  padding: 9px 18px;
+  background: #40739e;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.admin-users-search button:hover {
+  background: #273c75;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.admin-users-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.admin-users-table th,
+.admin-users-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #ecf0f1;
+  font-size: 14px;
+  text-align: left;
+}
+
+.admin-users-table th {
+  background: #2f3640;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.admin-users-table tr:hover {
+  background: #f5f6fa;
+}
+
+.admin-users-table td {
+  color: #2f3640;
+}
+
+.admin-users-table td:last-child {
+  white-space: nowrap;
+}
+
+/* =========================
+   STATUS BADGE
+========================= */
+
+.status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status.active {
+  background: #44bd32;
+  color: #ffffff;
+}
+
+.status.inactive {
+  background: #e84118;
+  color: #ffffff;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+.btn-view,
+.btn-edit {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-view {
+  background: #dcdde1;
+  color: #2f3640;
+  margin-right: 6px;
+}
+
+.btn-view:hover {
+  background: #c8c9cc;
+}
+
+.btn-edit {
+  background: #00a8ff;
+  color: #ffffff;
+}
+
+.btn-edit:hover {
+  background: #0097e6;
+}
+
+/* =========================
+   PAGINATION
+========================= */
+
+.admin-users-pagination {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin-users-pagination button {
+  padding: 6px 14px;
+  border: 1px solid #dcdde1;
+  background: #ffffff;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.admin-users-pagination button:hover:not(:disabled) {
+  background: #f1f2f6;
+}
+
+.admin-users-pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-users-pagination span {
+  font-size: 14px;
+  color: #2f3640;
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.admin-users-table tbody tr td[colspan="5"] {
+  text-align: center;
+  padding: 20px;
+  color: #718093;
+}

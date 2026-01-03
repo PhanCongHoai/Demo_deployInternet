@@ -1,0 +1,54 @@
+/* ==========================
+   SIDEBAR CHÍNH
+========================== */
+.sidebar {
+  width: 230px;
+  background-color: #1e1e2f;
+  color: #ffffff;
+  padding: 20px 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --------------------------
+   LOGO
+--------------------------- */
+.sidebar .logo {
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+/* --------------------------
+   MENU DANH SÁCH
+--------------------------- */
+.sidebar ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.sidebar li {
+  margin: 16px 0;
+}
+
+/* --------------------------
+   LINK MENU
+--------------------------- */
+.sidebar a {
+  color: #cfcfe1;
+  text-decoration: none;
+  font-size: 16px;
+  padding: 10px 14px;
+  display: block;
+  border-radius: 6px;
+  transition: 0.25s;
+}
+
+/* Hover và Active */
+.sidebar a:hover {
+  background: #2e2e42;
+  color: #00e0ff;
+}

@@ -1,0 +1,132 @@
+/* ==========================
+   PAGE WRAPPER
+========================== */
+.posts-page {
+  padding: 20px 25px;
+  background: #f5f6fa;
+  min-height: 100vh;
+}
+
+.posts-page h2 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 25px;
+  color: #2c3e50;
+}
+
+/* ==========================
+   TABLE
+========================== */
+.post-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.post-table thead {
+  background: #ecf0f1;
+}
+
+.post-table th {
+  padding: 14px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: #34495e;
+}
+
+.post-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.post-table tr:hover {
+  background: #f8f9fc;
+  transition: background 0.2s;
+}
+
+/* ==========================
+   ACTION BUTTONS
+========================== */
+button,
+.btn-view {
+  padding: 7px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
+  margin-right: 6px;
+}
+
+/* ẨN */
+.btn-hide {
+  background: #7f8c8d;
+  color: #fff;
+}
+
+.btn-hide:hover {
+  background: #636e72;
+}
+
+/* CÔNG KHAI */
+.btn-publish {
+  background: #27ae60;
+  color: #fff;
+}
+
+.btn-publish:hover {
+  background: #1e874b;
+}
+
+/* LƯU TRỮ */
+.btn-archive {
+  background: #e67e22;
+  color: #fff;
+}
+
+.btn-archive:hover {
+  background: #ca6a1c;
+}
+
+/* XEM CHI TIẾT */
+.btn-view {
+  background: #3498db;
+  color: #fff;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-view:hover {
+  background: #2980b9;
+}
+
+/* ==========================
+   EMPTY STATE
+========================== */
+.post-table td[colspan] {
+  text-align: center;
+  color: #777;
+  padding: 25px;
+}
+
+/* ==========================
+   RESPONSIVE (OPTIONAL)
+========================== */
+@media (max-width: 1024px) {
+  .post-table {
+    font-size: 13px;
+  }
+
+  button,
+  .btn-view {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}

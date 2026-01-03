@@ -1,0 +1,88 @@
+#################################
+# ===== NODE / REACT =====
+#################################
+
+# node modules (rất nặng)
+node_modules/
+**/node_modules/
+
+# build / dist
+build/
+dist/
+**/build/
+**/dist/
+
+# cache
+.cache/
+.npm/
+.yarn/
+
+#################################
+# ===== ENV / CONFIG =====
+#################################
+
+# biến môi trường
+.env
+.env.*
+!.env.example
+
+#################################
+# ===== LOG FILES =====
+#################################
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+#################################
+# ===== OS FILES =====
+#################################
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+#################################
+# ===== IDE / EDITOR =====
+#################################
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+#################################
+# ===== DATABASE / BACKUP =====
+#################################
+
+# backup database
+*.bak
+*.sql
+*.sqlite
+*.mdf
+*.ldf
+
+#################################
+# ===== UPLOAD / IMAGE CACHE =====
+#################################
+
+uploads/
+public/uploads/
+storage/
+tmp/
+
+#################################
+# ===== TEST / REPORT =====
+#################################
+
+coverage/
+reports/
+
+#################################
+# ===== GIT INTERNAL (PHÒNG LỖI) =====
+#################################
+
+.gitmodules
+.git/modules/

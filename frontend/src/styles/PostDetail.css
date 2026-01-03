@@ -1,0 +1,311 @@
+/* ================= PAGE ================= */
+.pd-page {
+  background: #f6f7f9;
+  min-height: 100vh;
+  padding: 24px 0 40px;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+/* ================= CONTAINER ================= */
+.pd-container {
+  width: min(1200px, 96vw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.pd-left,
+.pd-right {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ================= CARD ================= */
+.pd-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+/* ================= GALLERY ================= */
+.pd-gallery {
+  background: #020617;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* Khung cố định – KHÔNG ép zoom ảnh */
+.pd-gallery-main {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #020617;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ================= ẢNH CHÍNH – CHẤT LƯỢNG CAO ================= */
+.pd-main-media {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+
+  /* 🔥 RẤT QUAN TRỌNG: không phóng to ảnh */
+  object-fit: contain;
+
+  /* Chống mờ / răng cưa */
+  image-rendering: auto;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+
+  backface-visibility: hidden;
+  transform: translateZ(0);
+
+  display: block;
+  background: transparent;
+}
+
+/* ================= PLACEHOLDER ================= */
+.pd-no-image {
+  color: #9ca3af;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  opacity: 0.7;
+}
+
+/* ================= ARROW ================= */
+.pd-gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.pd-gallery-arrow:hover {
+  background: rgba(0, 0, 0, 0.75);
+  transform: translateY(-50%) scale(1.05);
+}
+
+.pd-gallery-arrow--left {
+  left: 14px;
+}
+
+.pd-gallery-arrow--right {
+  right: 14px;
+}
+
+/* ================= HEADER ================= */
+.pd-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.pd-price {
+  font-size: 26px;
+  font-weight: 800;
+  color: #ff7a00;
+}
+
+.pd-price-sub {
+  margin-top: 2px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* ================= TAG ================= */
+.pd-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pd-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  font-size: 13px;
+  color: #374151;
+}
+
+/* ================= ADDRESS ================= */
+.pd-address {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+/* ================= DESC ================= */
+.pd-desc {
+  line-height: 1.65;
+  font-size: 15px;
+  color: #374151;
+}
+
+.pd-desc p {
+  margin: 6px 0;
+}
+
+/* ================= BUTTON ================= */
+.pd-btn {
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pd-btn + .pd-btn {
+  margin-top: 8px;
+}
+
+.pd-btn-outline {
+  border-color: #e5e7eb;
+  background: #fff;
+}
+
+.pd-btn-primary {
+  background: #ff7a00;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(255, 122, 0, 0.35);
+}
+
+.pd-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(255, 122, 0, 0.45);
+}
+
+/* ================= SELLER CARD ================= */
+.pd-seller-card {
+  background: linear-gradient(180deg, #0b0f14, #111827);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  color: #e5e7eb;
+}
+
+.pd-seller-header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.pd-seller-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: #fde68a;
+  color: #92400e;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pd-seller-name {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.pd-seller-role {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.pd-seller-status {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #9ca3af;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pd-seller-status .dot {
+  width: 8px;
+  height: 8px;
+  background: #22c55e;
+  border-radius: 50%;
+}
+
+.pd-seller-stats {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #d1d5db;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.pd-seller-actions {
+  margin-top: 14px;
+}
+
+.pd-quick-chat {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.pd-quick-chat span {
+  width: 100%;
+  color: #9ca3af;
+}
+
+.pd-quick-chat button {
+  background: #020617;
+  border: 1px solid #1f2937;
+  color: #e5e7eb;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.pd-quick-chat button:hover {
+  background: #111827;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .pd-container {
+    grid-template-columns: 1fr;
+  }
+
+  .pd-gallery-main {
+    aspect-ratio: 4 / 3;
+  }
+}

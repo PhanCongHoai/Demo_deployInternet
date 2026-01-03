@@ -1,0 +1,189 @@
+/* src/styles/Chatbot.css */
+
+.cb-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 60px; /* to hơn */
+  height: 60px; /* to hơn */
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 26px; /* to hơn */
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+  background: #111;
+  color: #fff;
+  z-index: 9999;
+}
+
+.cb-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 92px; /* tránh đè lên fab */
+  width: 420px; /* 360 -> 420 */
+  max-width: calc(100vw - 40px);
+  height: 600px; /* 520 -> 600 */
+  max-height: calc(100vh - 140px);
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 16px; /* 14 -> 16 */
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.cb-head {
+  padding: 14px 14px; /* 12 -> 14 */
+  border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cb-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 16px; /* thêm */
+}
+
+.cb-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #22c55e;
+}
+
+.cb-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.cb-link {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #111;
+  font-weight: 700;
+  font-size: 14px; /* thêm */
+}
+
+.cb-body {
+  flex: 1;
+  padding: 14px; /* 12 -> 14 */
+  overflow: auto;
+  background: #fafafa;
+}
+
+.cb-empty {
+  padding: 12px; /* 10 -> 12 */
+  background: #fff;
+  border: 1px dashed #e5e5e5;
+  border-radius: 14px; /* 12 -> 14 */
+}
+
+.cb-empty-title {
+  font-weight: 800;
+  margin-bottom: 10px;
+  font-size: 14.5px; /* thêm */
+}
+
+.cb-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cb-chip {
+  border: 1px solid #eee;
+  background: #fff;
+  border-radius: 999px;
+  padding: 9px 12px; /* to hơn */
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px; /* 13 -> 14 */
+}
+
+.cb-msg {
+  display: flex;
+  margin: 10px 0; /* 8 -> 10 */
+}
+
+.cb-msg--user {
+  justify-content: flex-end;
+}
+
+.cb-msg--bot {
+  justify-content: flex-start;
+}
+
+.cb-bubble {
+  max-width: 84%; /* 82 -> 84 */
+  padding: 12px 14px; /* 10 12 -> 12 14 */
+  border-radius: 16px; /* 14 -> 16 */
+  border: 1px solid #eee;
+  background: #fff;
+  white-space: pre-wrap;
+  line-height: 1.45; /* 1.35 -> 1.45 */
+  font-size: 14.5px; /* thêm */
+  word-break: break-word;
+}
+
+.cb-msg--user .cb-bubble {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+.cb-error {
+  padding: 10px 14px; /* to hơn */
+  background: #ffe5e5;
+  border-top: 1px solid #ffd1d1;
+  color: #8a1f1f;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.cb-form {
+  display: flex;
+  gap: 10px; /* 8 -> 10 */
+  padding: 12px; /* 10 -> 12 */
+  border-top: 1px solid #eee;
+  background: #fff;
+}
+
+.cb-input {
+  flex: 1;
+  padding: 12px 14px; /* 10 12 -> 12 14 */
+  border-radius: 14px; /* 12 -> 14 */
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 14.5px; /* thêm */
+}
+
+.cb-send {
+  padding: 12px 14px; /* to hơn */
+  border-radius: 14px; /* 12 -> 14 */
+  border: none;
+  cursor: pointer;
+  background: #ff8800;
+  color: #fff;
+  font-weight: 800;
+  opacity: 1;
+  font-size: 14.5px; /* thêm */
+}
+
+.cb-send:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* (Tuỳ chọn) nếu huynh dùng link clickable trong bubble */
+.cb-bubble .cb-a {
+  color: inherit;
+  text-decoration: underline;
+  word-break: break-word;
+}

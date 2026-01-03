@@ -1,0 +1,93 @@
+.dashboard {
+  padding: 24px;
+  background: #f5f6fa;
+  min-height: 100vh;
+}
+
+.dashboard h2 {
+  margin-bottom: 24px;
+  font-size: 24px;
+  color: #2c3e50;
+}
+
+.section-title {
+  margin: 32px 0 16px;
+  font-size: 18px;
+  color: #34495e;
+}
+
+/* ================= GRID ================= */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* ================= CARD ================= */
+.stat-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.stat-card h3 {
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+.stat-card .number {
+  font-size: 30px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.stat-card .sub {
+  font-size: 13px;
+  color: #888;
+}
+
+/* ================= COLOR VARIANTS ================= */
+.stat-card.user {
+  border-left: 6px solid #2980b9;
+}
+
+.stat-card.user-new {
+  border-left: 6px solid #27ae60;
+}
+
+.stat-card.vip {
+  border-left: 6px solid #f1c40f;
+}
+
+.stat-card.normal {
+  border-left: 6px solid #7f8c8d;
+}
+
+.stat-card.waiting {
+  border-left: 6px solid #e67e22;
+}
+
+.stat-card.report {
+  border-left: 6px solid #e74c3c;
+}
+
+.stat-card.active {
+  border-left: 6px solid #2ecc71;
+}
+
+/* ================= CHART BOX ================= */
+.chart-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  color: #777;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}

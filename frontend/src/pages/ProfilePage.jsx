@@ -1,0 +1,162 @@
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
+import "../styles/ProfilePage.css";
+import NhatotHeader from "../components/header";
+
+import { CalendarDays, ShieldCheck, MapPin, User } from "lucide-react";
+
+const JOIN_KEY = "profile_join_date";
+
+function getJoinDate() {
+  let join = localStorage.getItem(JOIN_KEY);
+  if (!join) {
+    join = new Date().toISOString();
+    localStorage.setItem(JOIN_KEY, join);
+  }
+  return new Date(join);
+}
+
+function formatJoinDuration(joinDate) {
+  const now = new Date();
+  const days = Math.max(
+    0,
+    Math.floor((now - joinDate) / (1000 * 60 * 60 * 24))
+  );
+  const months = Math.floor(days / 30);
+  const remain = days % 30;
+
+  if (months === 0) return `${days} ngày`;
+  return `${months} tháng ${remain} ngày`;
+}
+
+export default function ProfilePage() {
+  const navigate = useNavigate();
+
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [joinDate] = useState(getJoinDate);
+
+  /* ===== LOAD PROFILE FROM BE ===== */
+  useEffect(() => {
+    const token = localStorage.getItem("accessToken");
+
+    if (!token) {
+      navigate("/login", { replace: true });
+      return;
+    }
+
+    axios
+      .get("http://localhost:8000/api/accounts/profile", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      })
+      .then((res) => {
+        setUser(res.data);
+        // lưu lại cho header dùng
+        localStorage.setItem("currentUser", JSON.stringify(res.data));
+        window.dispatchEvent(new Event("profile-changed"));
+      })
+      .catch(() => {
+        navigate("/login", { replace: true });
+      })
+      .finally(() => setLoading(false));
+  }, [navigate]);
+
+  if (loading) {
+    return (
+      <div className="nhatot">
+        <NhatotHeader />
+        <main className="profile-main">
+          <p className="profile-loading">Đang tải thông tin...</p>
+        </main>
+      </div>
+    );
+  }
+
+  if (!user) return null;
+
+  const displayName = user.username || "Người dùng";
+  const initialChar = displayName.charAt(0).toUpperCase();
+
+  const isPhoneVerified = !!user.so_dien_thoai;
+  const isEmailVerified = !!user.email;
+  const hasVerification = isPhoneVerified || isEmailVerified;
+
+  return (
+    <div className="nhatot">
+      <NhatotHeader />
+
+      <main className="profile-main">
+        <div className="profile-container">
+          <section className="profile-card">
+            {/* ===== AVATAR ===== */}
+            <div className="profile-avatar-wrap">
+              {user.anh_dai_dien ? (
+                <img
+                  src={user.anh_dai_dien}
+                  alt={displayName}
+                  className="profile-avatar-img"
+                />
+              ) : (
+                <div className="profile-avatar-fallback">{initialChar}</div>
+              )}
+            </div>
+
+            {/* ===== BODY ===== */}
+            <div className="profile-body">
+              <h1 className="profile-name">{displayName}</h1>
+
+              {user.bio && <p className="profile-bio">{user.bio}</p>}
+
+              <div className="profile-row">
+                <User size={16} />
+                <span>
+                  Username: <strong>{user.username}</strong>
+                </span>
+              </div>
+
+              <div className="profile-row">
+                <CalendarDays size={16} />
+                <span>
+                  Đã tham gia: <strong>{formatJoinDuration(joinDate)}</strong>
+                </span>
+              </div>
+
+              {hasVerification && (
+                <div className="profile-row">
+                  <ShieldCheck size={16} />
+                  <span>
+                    Đã xác thực:
+                    {isPhoneVerified && (
+                      <span className="profile-badge">SĐT</span>
+                    )}
+                    {isEmailVerified && (
+                      <span className="profile-badge">Email</span>
+                    )}
+                  </span>
+                </div>
+              )}
+
+              <div className="profile-row">
+                <MapPin size={16} />
+                <span>
+                  Địa chỉ: <strong>{user.address || "Chưa cung cấp"}</strong>
+                </span>
+              </div>
+
+              <button
+                className="profile-edit-btn"
+                type="button"
+                onClick={() => navigate("/chinh-sua-trang-ca-nhan")}
+              >
+                Chỉnh sửa trang cá nhân
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  );
+}

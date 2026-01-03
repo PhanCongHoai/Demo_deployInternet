@@ -1,0 +1,556 @@
+/* ========= TOKENS ========= */
+:root {
+  --ag-orange: #ff7a00;
+  --ag-orange-soft: #fff7ec;
+  --ag-ink: #111827;
+  --ag-muted: #6b7280;
+  --ag-border: #e5e7eb;
+  --ag-bg: #f5f5f5;
+  --ag-white: #ffffff;
+  --ag-container: min(1200px, 92vw);
+}
+
+/* Phần nội dung dưới header – tránh bị che */
+.agents-page-content {
+  margin-top: 90px;
+  background: var(--ag-bg);
+}
+
+/* Khung xám như Chợ Tốt */
+.agents-wrapper {
+  padding: 12px 0 24px;
+}
+
+.agents-main {
+  width: var(--ag-container);
+  margin: 0 auto;
+}
+
+/* ==== FILTER BAR ==== */
+.agents-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.agents-filter-btn,
+.agents-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 4px;
+  border: 1px solid var(--ag-border);
+  background: #fff;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ag-ink);
+}
+
+.agents-filter-btn:hover,
+.agents-filter-pill:hover {
+  background: #f5f6f7;
+}
+
+/* ----- PROVINCE PANEL ----- */
+.agents-province-wrapper {
+  position: relative;
+}
+
+.agents-province-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 50;
+  width: 280px;
+  max-height: 320px;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+  display: flex;
+  flex-direction: column;
+}
+
+.agents-province-search {
+  padding: 6px 10px 4px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.agents-province-search input {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid #e5e7eb;
+  font-size: 13px;
+}
+
+.agents-province-list {
+  padding: 4px 0;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.agents-province-item {
+  width: 100%;
+  border: none;
+  background: #fff;
+  text-align: left;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: #111827;
+  cursor: pointer;
+}
+
+.agents-province-item:hover {
+  background: #f5f5f5;
+}
+
+.agents-province-item--active {
+  background: #fff4e5;
+  color: #ff7a00;
+  font-weight: 600;
+}
+
+/* icon quay khi mở panel */
+.ag-rotate-180 {
+  transform: rotate(180deg);
+}
+
+/* ----- AGENT TYPE PANEL ----- */
+.agents-agenttype-wrapper {
+  position: relative;
+}
+
+.agents-agenttype-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 40;
+  width: 220px;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+  padding: 4px 0;
+}
+
+.agents-agenttype-item {
+  width: 100%;
+  border: none;
+  background: #fff;
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 13px;
+  cursor: pointer;
+  color: #111827;
+}
+
+.agents-agenttype-item:hover {
+  background: #f5f5f5;
+}
+
+.agents-agenttype-item--active {
+  background: #fff4e5;
+  color: #ff7a00;
+  font-weight: 600;
+}
+
+/* ==== LIST ==== */
+.agents-list {
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* ==== CARD ==== */
+.agcard {
+  position: relative;
+  background: #fff;
+  border-radius: 4px;
+  border: 1px solid var(--ag-border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Banner */
+.agcard-banner img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+
+/* Body */
+.agcard-body {
+  padding: 10px 12px 6px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.agcard-top {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+}
+
+/* Avatar */
+.agcard-avatar-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 2px solid #fff;
+  margin-top: -22px;
+  box-shadow: 0 0 0 1px #e5e7eb;
+  background: #fff;
+}
+
+.agcard-avatar-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Name + follow */
+.agcard-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.agcard-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ag-ink);
+  margin: 0;
+}
+
+.agcard-follow-btn {
+  border: none;
+  border-radius: 999px;
+  background: var(--ag-orange);
+  color: #fff;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.agcard-follow-btn:hover {
+  filter: brightness(0.95);
+}
+
+/* Rating */
+.agcard-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.agcard-rating-icon {
+  fill: #f97316;
+  stroke: #f97316;
+}
+
+.agcard-rating-score {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.agcard-rating-count {
+  color: var(--ag-muted);
+}
+
+.agcard-badge {
+  margin-left: 6px;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-weight: 500;
+}
+
+/* Mô tả + khu vực */
+.agcard-desc {
+  font-size: 13px;
+  color: var(--ag-ink);
+  margin: 2px 0 4px;
+  line-height: 1.3;
+}
+
+.agcard-area {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ag-muted);
+}
+
+/* Footer nút */
+.agcard-footer {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px 10px;
+  border-top: 1px solid #f1f5f9;
+  margin-top: 4px;
+}
+
+.agcard-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  border-radius: 3px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.agcard-btn-ghost,
+.agcard-btn-outline {
+  border: 1px solid #d1d5db;
+  background: #fff;
+}
+
+/* Overlay click full card (trừ nút) */
+.agcard-overlay-link {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Cho nút nổi lên trên overlay */
+.agcard-footer,
+.agcard-follow-btn {
+  position: relative;
+  z-index: 2;
+}
+
+.agcard-overlay-link:hover {
+  outline: 2px solid rgba(255, 122, 0, 0.25);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .agents-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .agents-main {
+    width: 100%;
+    padding-inline: 8px;
+  }
+}
+
+/* ===== PAGINATION ===== */
+.agents-pagination {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.agents-page-btn {
+  padding: 6px 14px;
+  background: #ffffff;
+  border: 1px solid var(--ag-border);
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--ag-ink);
+  transition: 0.2s ease;
+}
+
+.agents-page-btn:hover:not(:disabled) {
+  background: #f5f5f5;
+}
+
+.agents-page-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.agents-page-info {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ag-ink);
+}
+
+/* ======== ESTATE TYPE (Loại BĐS) ======== */
+
+.agents-estate-wrap {
+  position: relative;
+}
+
+/* Panel xổ xuống */
+.agents-estate-panel {
+  position: absolute;
+  top: 38px;
+  left: 0;
+  z-index: 9999;
+  background: #ffffff;
+  border: 1px solid var(--ag-border);
+  border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+  min-width: 220px;
+  padding: 6px 0;
+}
+
+/* Mỗi item */
+.agents-estate-item {
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 13px;
+  background: #fff;
+  border: none;
+  cursor: pointer;
+  color: var(--ag-ink);
+}
+
+.agents-estate-item:hover {
+  background: #fff7ec; /* vàng nhạt giống Chợ Tốt */
+}
+
+/* Item đang được chọn */
+.agents-estate-item--active {
+  background: var(--ag-orange);
+  color: #fff !important;
+  font-weight: 600;
+}
+
+/* animation mượt */
+.ag-rotate-180 {
+  transform: rotate(180deg);
+  transition: 0.2s ease;
+}
+
+/* ======== PRICE FILTER (Khoảng giá) ======== */
+
+.agents-price-wrap {
+  position: relative;
+}
+
+/* Panel bao ngoài */
+.agents-price-panel {
+  position: absolute;
+  top: 38px;
+  left: 0;
+  z-index: 9999;
+  background: #ffffff;
+  border: 1px solid var(--ag-border);
+  border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
+  min-width: 260px;
+  padding: 10px 0 8px;
+}
+
+/* Header: text "Khoảng giá từ 0 đến 100tr/m2+" */
+.agents-price-header {
+  font-size: 13px;
+  padding: 0 14px 6px;
+  color: var(--ag-muted);
+}
+
+.agents-price-header strong {
+  font-weight: 600;
+  color: var(--ag-ink);
+}
+
+/* Thanh "slider" giả lập */
+.agents-price-bar {
+  position: relative;
+  padding: 10px 14px 8px;
+}
+
+.agents-price-bar-line {
+  height: 3px;
+  background: #ffe2c2;
+  border-radius: 999px;
+  position: relative;
+}
+
+.agents-price-bar-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ag-orange);
+  border-radius: inherit;
+}
+
+/* 2 đầu núm tròn */
+.agents-price-bar-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--ag-orange);
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 10px;
+}
+
+.agents-price-bar-thumb.right {
+  right: 10px;
+  left: auto;
+}
+
+/* Danh sách option giá */
+.agents-price-list {
+  display: flex;
+  flex-direction: column;
+  padding-top: 4px;
+}
+
+.agents-price-item {
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  background: #ffffff;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  color: var(--ag-ink);
+}
+
+.agents-price-item:hover {
+  background: #fff7ec;
+}
+
+/* "Radio" bên phải */
+.agents-price-radio {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.agents-price-item--active {
+  background: var(--ag-orange-soft);
+  font-weight: 600;
+}
+
+.agents-price-item--active .agents-price-radio {
+  border-color: var(--ag-orange);
+  background: var(--ag-orange);
+}

@@ -1,0 +1,179 @@
+/* =========================================================
+   HEADER STICKY – FULL WIDTH
+========================================================= */
+.nhatot .mk-header-fixed {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  margin-bottom: -8px;
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 999;
+  background: linear-gradient(
+    90deg,
+    var(--orange-1),
+    var(--orange-2) 60%,
+    var(--orange-3)
+  );
+}
+
+/* container full width */
+.nhatot .mk-header-fixed .mk-container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 24px;
+}
+
+/* =========================================================
+   HEADER LAYOUT
+========================================================= */
+.nhatot .mk-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+/* LEFT / RIGHT */
+.nhatot .mk-left {
+  display: flex;
+  align-items: center;
+}
+
+.nhatot .mk-right {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* gọn sau khi xóa username */
+}
+
+/* =========================================================
+   LOGO
+========================================================= */
+.nhatot .mk-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.nhatot .mk-logo-img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* =========================================================
+   ICON BUTTONS (Heart / Chat / Bell)
+========================================================= */
+.nhatot .mk-icon-pill {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #eee;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nhatot .mk-icon-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.nhatot .mk-icon-pill svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2;
+}
+
+/* =========================================================
+   NOTIFICATION BADGE
+========================================================= */
+.mk-icon-pill.mk-bell {
+  position: relative;
+}
+
+.mk-badge-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+/* =========================================================
+   CHIP BUTTONS (Quản lý tin / Đăng tin)
+========================================================= */
+.nhatot .mk-chip {
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  border: none;
+}
+
+.nhatot .mk-chip.mk-post {
+  background: #111;
+  color: #fff;
+}
+
+/* =========================================================
+   AVATAR (LOGO CÁ NHÂN)
+========================================================= */
+.nhatot .mk-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid #fff;
+}
+
+/* avatar ảnh */
+.nhatot .mk-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* avatar chữ cái đầu username */
+.nhatot .mk-avatar-initial {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 15px;
+  font-weight: 900;
+  text-transform: uppercase;
+
+  color: #111;
+  background: #fff;
+  user-select: none;
+}
