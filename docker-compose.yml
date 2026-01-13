@@ -1,0 +1,54 @@
+version: "3.9"
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: webbds-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: web_bds
+      MYSQL_USER: webuser
+      MYSQL_PASSWORD: webpass
+    ports:
+      - "3308:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker/mysql-init:/docker-entrypoint-initdb.d
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+
+  web:
+    build:
+      context: ./backend
+    container_name: webbds-backend
+    restart: unless-stopped
+    depends_on:
+      - db
+
+    # ✅ LẤY BIẾN MÔI TRƯỜNG TỪ FILE .env TRONG backend
+    env_file:
+      - ./backend/.env # <-- nếu .env nằm trong thư mục backend
+
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    command: >
+      sh -c "
+      python manage.py migrate &&
+      python manage.py runserver 0.0.0.0:8000
+      "
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: webbds-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - web
+
+volumes:
+  db_data:
