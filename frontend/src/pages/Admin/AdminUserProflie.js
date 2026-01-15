@@ -1,98 +1,117 @@
 import React, { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./AdminUserProfile.css";
 
-export default function AdminUserDetail() {
-  const { id } = useParams();
-  const navigate = useNavigate();
+const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
 
+export default function AdminUserDetail({ userId, onClose }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!userId) return;
     fetchUser();
     // eslint-disable-next-line
-  }, [id]);
+  }, [userId]);
 
   const fetchUser = async () => {
     try {
       const token = localStorage.getItem("accessToken");
 
-      // 🔥 API trả về DANH SÁCH
-      const res = await axios.get("http://localhost:8000/api/accounts/users", {
+      const res = await axios.get(`${API_BASE_URL}/api/accounts/users`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
       });
 
-      // 🔥 LỌC USER THEO ID
-      const foundUser = res.data.find((u) => String(u.id) === String(id));
+      // 🔥 LẤY ĐÚNG USER THEO userId
+      const foundUser = res.data.find((u) => String(u.id) === String(userId));
 
       if (!foundUser) {
-        alert("Không tìm thấy tài khoản");
-        navigate("/admin/users");
+        onClose();
         return;
       }
 
       setUser(foundUser);
     } catch (err) {
       console.error(err);
-      alert("Không lấy được thông tin tài khoản");
-      navigate("/admin/users");
+      onClose();
     } finally {
       setLoading(false);
     }
   };
 
-  if (loading) return <div className="admin-user-loading">Đang tải...</div>;
-  if (!user) return null;
+  if (loading || !user) return null;
 
   const avatarLetter = (user.username || "?").charAt(0).toUpperCase();
 
   return (
-    <div className="admin-user-detail-page">
-      <div className="admin-user-card">
-        {/* AVATAR */}
-        <div className="admin-avatar">{avatarLetter}</div>
+    <>
+      {/* BACKDROP TRONG SUỐT – KHÔNG CHE UI */}
+      <div className="admin-panel-backdrop" />
 
-        {/* NAME */}
-        <h2 className="admin-username">{user.username}</h2>
+      {/* PANEL NHỎ – FLOATING */}
+      <div className="admin-user-panel">
+        {/* ❌ CLOSE */}
+        <button
+          className="admin-panel-close"
+          onClick={onClose}
+          aria-label="Đóng"
+        >
+          ✕
+        </button>
+
+        {/* AVATAR */}
+        <div className="admin-avatar small">{avatarLetter}</div>
+
+        {/* USERNAME */}
+        <h3 className="admin-username">{user.username}</h3>
 
         {/* INFO */}
         <div className="admin-info">
           <p>
-            <span className="label">Username:</span>
-            <span>{user.username}</span>
+            <span className="label">ID</span>
+            <span>{user.id}</span>
           </p>
 
           <p>
-            <span className="label">Email:</span>
-            <span>{user.email || "Chưa cung cấp"}</span>
+            <span className="label">Email</span>
+            <span>{user.email || "—"}</span>
           </p>
 
           <p>
-            <span className="label">Số điện thoại:</span>
-            <span>{user.so_dien_thoai || "Chưa cung cấp"}</span>
+            <span className="label">SĐT</span>
+            <span>{user.so_dien_thoai || "—"}</span>
           </p>
 
           <p>
-            <span className="label">Đã tham gia:</span>
+            <span className="label">Địa chỉ</span>
+            <span>{user.address || "—"}</span>
+          </p>
+
+          <p>
+            <span className="label">Giới tính</span>
             <span>
-              {user.date_joined
-                ? new Date(user.date_joined).toLocaleDateString("vi-VN")
+              {user.gioi_tinh
+                ? user.gioi_tinh === "nam"
+                  ? "Nam"
+                  : user.gioi_tinh === "nu"
+                  ? "Nữ"
+                  : "Khác"
                 : "—"}
             </span>
           </p>
 
           <p>
-            <span className="label">Trạng thái:</span>
-            <span className="verified">
+            <span className="label">Trạng thái</span>
+            <span
+              className={user.is_active ? "status-active" : "status-blocked"}
+            >
               {user.is_active ? "Hoạt động" : "Bị khóa"}
             </span>
           </p>
         </div>
       </div>
-    </div>
+    </>
   );
 }

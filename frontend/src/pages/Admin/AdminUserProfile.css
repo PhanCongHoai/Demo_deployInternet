@@ -1,85 +1,140 @@
-.admin-user-detail-page {
-  min-height: 100vh;
-  background: #121212;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* =========================
+   BACKDROP (TRONG SUỐT)
+   ========================= */
+.admin-panel-backdrop {
+  position: fixed;
+  inset: 0;
+  background: transparent; /* không làm mờ UI phía sau */
+  pointer-events: none; /* cho phép click xuyên */
+  z-index: 998;
 }
 
-.admin-user-card {
-  width: 360px;
-  background: #1b1b1b;
-  border-radius: 16px;
-  padding: 28px 24px;
-  text-align: center;
-  color: #fff;
+/* =========================
+   PANEL FLOATING NHỎ
+   ========================= */
+.admin-user-panel {
+  position: fixed;
+  top: 80px;
+  right: 24px;
+  width: 300px;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 16px 16px 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  z-index: 999;
+  animation: adminSlideIn 0.2s ease-out;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
 }
 
-/* AVATAR */
-.admin-avatar {
-  width: 90px;
-  height: 90px;
-  background: #c25a00;
+/* =========================
+   ANIMATION
+   ========================= */
+@keyframes adminSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   CLOSE BUTTON
+   ========================= */
+.admin-panel-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  margin: 0 auto 12px;
+  border: none;
+  background: #f3f4f6;
+  color: #111827;
+  font-size: 16px;
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 42px;
-  font-weight: bold;
 }
 
-/* NAME */
+.admin-panel-close:hover {
+  background: #e5e7eb;
+}
+
+/* =========================
+   AVATAR
+   ========================= */
+.admin-avatar.small {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px auto 8px;
+  user-select: none;
+}
+
+/* =========================
+   USERNAME
+   ========================= */
 .admin-username {
-  margin: 10px 0 18px;
-  font-size: 26px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #111827;
 }
 
-/* INFO */
+/* =========================
+   INFO LIST
+   ========================= */
 .admin-info {
-  text-align: left;
-  font-size: 14px;
-  margin-bottom: 22px;
+  margin-top: 8px;
 }
 
 .admin-info p {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  margin: 10px 0;
+  align-items: center;
+  font-size: 13px;
+  margin: 6px 0;
+  line-height: 1.4;
 }
 
 .admin-info .label {
-  color: #bdbdbd;
+  color: #6b7280;
+  font-weight: 500;
 }
 
-.verified {
-  background: #1e7f43;
-  color: #fff;
-  padding: 2px 10px;
-  border-radius: 12px;
-  font-size: 12px;
+/* =========================
+   STATUS
+   ========================= */
+.status-active {
+  color: #16a34a; /* xanh lá */
+  font-weight: 600;
 }
 
-/* BUTTON */
-.admin-edit-btn {
-  width: 100%;
-  background: #c25a00;
-  color: #fff;
-  border: none;
-  padding: 12px 0;
-  border-radius: 24px;
-  font-size: 15px;
-  cursor: pointer;
+.status-blocked {
+  color: #dc2626; /* đỏ */
+  font-weight: 600;
 }
 
-.admin-edit-btn:hover {
-  opacity: 0.9;
-}
-
-/* LOADING */
-.admin-user-loading {
-  color: #fff;
-  text-align: center;
-  padding: 40px;
+/* =========================
+   RESPONSIVE (OPTIONAL)
+   ========================= */
+@media (max-width: 480px) {
+  .admin-user-panel {
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
 }

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getAllUsers } from "../../services/adminListUserService";
+import AdminUserDetail from "./AdminUserProflie";
 import "./adminListUser.css";
 
 export default function AdminUsers() {
@@ -10,6 +11,9 @@ export default function AdminUsers() {
   const [q, setQ] = useState("");
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
+
+  // ✅ STATE ĐIỀU KHIỂN PANEL (PHẢI Ở TRONG COMPONENT)
+  const [selectedUserId, setSelectedUserId] = useState(null);
 
   const pageSize = 10;
 
@@ -26,9 +30,7 @@ export default function AdminUsers() {
 
     try {
       const user = JSON.parse(userRaw);
-
       const rawRole = user?.role?.name || user?.role || user?.roles?.[0] || "";
-
       const role = String(rawRole).toUpperCase();
 
       if (!role.includes("ADMIN")) {
@@ -54,7 +56,6 @@ export default function AdminUsers() {
         pageSize,
       });
 
-      // Giả định API trả về dạng DRF pagination
       setUsers(res.data.results || res.data || []);
       setTotal(res.data.count || res.data.length || 0);
     } catch (err) {
@@ -67,7 +68,7 @@ export default function AdminUsers() {
 
   /* ================= ACTIONS ================= */
   const handleViewUser = (userId) => {
-    navigate(`/admin/users/${userId}`);
+    setSelectedUserId(userId); // ✅ KHÔNG navigate
   };
 
   const handleEditUser = (userId) => {
@@ -159,6 +160,14 @@ export default function AdminUsers() {
           ▶
         </button>
       </div>
+
+      {/* ================= PANEL CHI TIẾT USER (CHỒNG LÊN) ================= */}
+      {selectedUserId && (
+        <AdminUserDetail
+          userId={selectedUserId}
+          onClose={() => setSelectedUserId(null)}
+        />
+      )}
     </div>
   );
 }

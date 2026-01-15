@@ -21,6 +21,7 @@ class User(AbstractUser):
     anh_dai_dien  = models.TextField(blank=True, null=True)
     address       = models.CharField(max_length=255, null=True, blank=True)
     da_xac_minh   = models.BooleanField(default=False)
+    gioi_tinh = models.CharField(max_length=10, null=True, blank=True)
     ngay_tao      = models.DateTimeField(auto_now_add=True)
     ngay_cap_nhat = models.DateTimeField(auto_now=True)
     bio           = models.TextField(null=True, blank=True)

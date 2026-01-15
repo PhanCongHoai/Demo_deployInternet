@@ -4,9 +4,10 @@ import axios from "axios";
 import "../styles/ProfilePage.css";
 import NhatotHeader from "../components/header";
 
-import { CalendarDays, ShieldCheck, MapPin, User } from "lucide-react";
+import { CalendarDays, ShieldCheck, MapPin, User, Mail } from "lucide-react";
 
 const JOIN_KEY = "profile_join_date";
+const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
 
 function getJoinDate() {
   let join = localStorage.getItem(JOIN_KEY);
@@ -32,12 +33,10 @@ function formatJoinDuration(joinDate) {
 
 export default function ProfilePage() {
   const navigate = useNavigate();
-
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [joinDate] = useState(getJoinDate);
 
-  /* ===== LOAD PROFILE FROM BE ===== */
   useEffect(() => {
     const token = localStorage.getItem("accessToken");
 
@@ -47,20 +46,17 @@ export default function ProfilePage() {
     }
 
     axios
-      .get("http://localhost:8000/api/accounts/profile", {
+      .get(`${API_BASE_URL}/api/accounts/profile`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
       })
       .then((res) => {
         setUser(res.data);
-        // lưu lại cho header dùng
         localStorage.setItem("currentUser", JSON.stringify(res.data));
         window.dispatchEvent(new Event("profile-changed"));
       })
-      .catch(() => {
-        navigate("/login", { replace: true });
-      })
+      .catch(() => navigate("/login", { replace: true }))
       .finally(() => setLoading(false));
   }, [navigate]);
 
@@ -80,9 +76,8 @@ export default function ProfilePage() {
   const displayName = user.username || "Người dùng";
   const initialChar = displayName.charAt(0).toUpperCase();
 
-  const isPhoneVerified = !!user.so_dien_thoai;
-  const isEmailVerified = !!user.email;
-  const hasVerification = isPhoneVerified || isEmailVerified;
+  const hasPhone = !!user.so_dien_thoai;
+  const hasEmail = !!user.email;
 
   return (
     <div className="nhatot">
@@ -91,6 +86,16 @@ export default function ProfilePage() {
       <main className="profile-main">
         <div className="profile-container">
           <section className="profile-card">
+            {/* ===== CLOSE BUTTON ===== */}
+            <button
+              className="profile-close-btn"
+              type="button"
+              onClick={() => navigate(-1)}
+              aria-label="Đóng"
+            >
+              ✕
+            </button>
+
             {/* ===== AVATAR ===== */}
             <div className="profile-avatar-wrap">
               {user.anh_dai_dien ? (
@@ -108,12 +113,21 @@ export default function ProfilePage() {
             <div className="profile-body">
               <h1 className="profile-name">{displayName}</h1>
 
-              {user.bio && <p className="profile-bio">{user.bio}</p>}
+              <p className="profile-bio">
+                {user.bio || "Chưa có thông tin giới thiệu."}
+              </p>
 
               <div className="profile-row">
                 <User size={16} />
                 <span>
                   Username: <strong>{user.username}</strong>
+                </span>
+              </div>
+
+              <div className="profile-row">
+                <Mail size={16} />
+                <span>
+                  Email: <strong>{user.email}</strong>
                 </span>
               </div>
 
@@ -124,17 +138,13 @@ export default function ProfilePage() {
                 </span>
               </div>
 
-              {hasVerification && (
+              {(hasPhone || hasEmail) && (
                 <div className="profile-row">
                   <ShieldCheck size={16} />
                   <span>
                     Đã xác thực:
-                    {isPhoneVerified && (
-                      <span className="profile-badge">SĐT</span>
-                    )}
-                    {isEmailVerified && (
-                      <span className="profile-badge">Email</span>
-                    )}
+                    {hasEmail && <span className="profile-badge">Email</span>}
+                    {hasPhone && <span className="profile-badge">SĐT</span>}
                   </span>
                 </div>
               )}

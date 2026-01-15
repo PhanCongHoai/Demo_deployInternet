@@ -149,6 +149,7 @@ class UserDetailSerializer(serializers.ModelSerializer):
             "address",
             "bio",
             "anh_dai_dien",
+            "gioi_tinh",
         ]
         read_only_fields = ["id", "email", "is_active"]
 
